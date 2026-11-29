@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Барбершоп ЧЁРТ — мужские стрижки, оформление бороды и стиль.">
+  <title>ЧЁРТ — барбершоп</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#11110f;--panel:#1b1b18;--muted:#a5a59c;--cream:#f0eee6;--accent:#d7ff3f;--line:#34342e}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Manrope,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    header{position:absolute;z-index:5;top:0;left:0;width:100%;border-bottom:1px solid #ffffff20}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between}.logo{font:700 29px Oswald,sans-serif;letter-spacing:2px}.logo span{color:var(--accent)}
+    .navlinks{display:flex;gap:30px;color:#d0d0c8;font-size:13px}.navlinks a:hover{color:var(--accent)}
+    .navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#111;padding:15px 22px;border:0;border-radius:3px;font-weight:800;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.25s}
+    .navbtn:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #d7ff3f30}
+    .hero{min-height:740px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#11110f 0%,#11110fef 42%,#11110f55 100%),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2000&q=85') center/cover}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 24%,transparent 75%,#11110f88);pointer-events:none}
+    .hero-content{position:relative;z-index:1;padding-top:90px;max-width:720px;animation:rise .9s both}
+    .eyebrow{color:var(--accent);font-size:11px;letter-spacing:4px;font-weight:800;text-transform:uppercase}
+    h1{font:700 clamp(64px,10vw,130px)/.9 Oswald,sans-serif;letter-spacing:-2px;margin:22px 0 25px;text-transform:uppercase}
+    h1 em{color:var(--accent);font-style:normal}.hero p{max-width:460px;color:#c5c5bc;line-height:1.8;font-size:15px;margin-bottom:34px}
+    .hero-note{margin-left:18px;color:#d0d0c8;font-size:11px;letter-spacing:1px}
+    .scroll{position:absolute;z-index:2;right:30px;bottom:45px;writing-mode:vertical-rl;color:#b7b7ad;font-size:10px;letter-spacing:3px}
+    section{padding:105px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:45px}
+    .kicker{color:var(--accent);font-size:10px;letter-spacing:3px;font-weight:800}.section-title{font:600 clamp(42px,6vw,68px)/1 Oswald,sans-serif;text-transform:uppercase;margin:12px 0 0}
+    .section-desc{max-width:350px;color:var(--muted);font-size:13px;line-height:1.8}
+    .services{background:#171714}.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .service{background:var(--panel);padding:28px 30px;border:1px solid transparent;transition:.25s;display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .service:hover{border-color:var(--accent);transform:translateY(-3px)}.service h3{font:600 24px Oswald,sans-serif;margin:0 0 7px;text-transform:uppercase}.service p{margin:0;color:var(--muted);font-size:12px}
+    .price{font:600 28px Oswald,sans-serif;white-space:nowrap;color:var(--accent)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.about-photo{height:510px;background:url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1100&q=85') center/cover;position:relative}
+    .about-photo:after{content:"";position:absolute;inset:18px;border:1px solid #d7ff3f99}.about-copy p{color:var(--muted);line-height:1.9;font-size:14px}.stats{display:flex;gap:40px;margin-top:35px}.stat strong{font:600 38px Oswald;color:var(--accent);display:block}.stat span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+    .booking{background:var(--accent);color:#111}.booking .kicker{color:#343b18}.booking .section-title{color:#111}.booking .section-desc{color:#343b18}
+    .booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}.booking-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .booking-form input,.booking-form select,.booking-form textarea{width:100%;padding:17px 15px;background:#eff5d4;border:1px solid #a8bf37;border-radius:2px;color:#111;font:500 13px Manrope;outline:none}
+    .booking-form textarea{grid-column:1/-1;resize:vertical;min-height:90px}.booking-form button{grid-column:1/-1;background:#111;color:var(--accent);padding:18px;border:0;font-weight:800;letter-spacing:1px;cursor:pointer}
+    .form-note{grid-column:1/-1;font-size:11px;color:#414a1b;line-height:1.6}
+    .location{background:#171714}.location-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:stretch}.address{background:var(--panel);padding:35px}.address h3{font:600 26px Oswald;margin:0 0 22px}.address p{color:var(--muted);font-size:13px;line-height:1.9}.map{min-height:350px;border:0;width:100%;filter:grayscale(1) invert(.9) contrast(.85)}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:20px}
+    @keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d7ff3f55}50%{box-shadow:0 0 0 12px #d7ff3f00}}
+    .pulse{animation:pulse 2.4s infinite}
+    @media(max-width:760px){.navlinks{display:none}.nav{height:70px}.hero{min-height:680px;background-position:60% center}.hero-content{padding-top:70px}.hero-note{display:block;margin:18px 0 0}.section-head,.about-grid,.booking-grid,.location-grid{display:grid;grid-template-columns:1fr;gap:25px}.service-grid{grid-template-columns:1fr}.about-photo{height:350px;order:2}.stats{gap:25px}.booking-form{grid-template-columns:1fr}.booking-form textarea,.booking-form button,.form-note{grid-column:1}.section-title{font-size:48px}.scroll{display:none}.footer-inner{flex-direction:column}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">ЧЁРТ<span>.</span></a>
+  <nav class="navlinks"><a href="#services">Услуги</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
+  <a class="navbtn" href="#contacts">Контакты</a>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap"><div class="hero-content">
+      <div class="eyebrow">Мужская территория · С 10:00 до 22:00</div>
+      <h1>ТВОЙ СТИЛЬ.<br><em>ТВОИ ПРАВИЛА.</em></h1>
+      <p>Стрижём точно. Бритьё — чисто. Атмосфера — по-мужски. Забудь о случайных мастерах: здесь знают, как должен выглядеть настоящий стиль.</p>
+      <a class="btn pulse" href="#contacts">Как нас найти&nbsp; ↗</a><span class="hero-note">ПЕРВАЯ СТРИЖКА — ЗНАКОМСТВО С МАСТЕРОМ</span>
+    </div></div>
+    <div class="scroll">ЛИСТАЙ ВНИЗ ↓</div>
+  </section>
+
+  <section class="services" id="services"><div class="wrap">
+    <div class="section-head"><div><div class="kicker">ПРАЙС-ЛИСТ</div><h2 class="section-title">УСЛУГИ И ЦЕНЫ</h2></div><p class="section-desc">Никаких сюрпризов — стоимость известна заранее. Выбирай услугу и приходи за своим образом.</p></div>
+    <div class="service-grid">
+      <article class="service"><div><h3>Мужская стрижка</h3><p>Подбор формы, мытьё и укладка</p></div><div class="price">1 800 ₽</div></article>
+      <article class="service"><div><h3>Стрижка машинкой</h3><p>Одна или несколько насадок</p></div><div class="price">1 000 ₽</div></article>
+      <article class="service"><div><h3>Оформление бороды</h3><p>Форма, контур и уход</p></div><div class="price">1 200 ₽</div></article>
+      <article class="service"><div><h3>Стрижка + борода</h3><p>Полный образ под ключ</p></div><div class="price">2 700 ₽</div></article>
+      <article class="service"><div><h3>Детская стрижка</h3><p>Для юных джентльменов до 12 лет</p></div><div class="price">1 300 ₽</div></article>
+      <article class="service"><div><h3>Королевское бритьё</h3><p>Горячее полотенце и опасная бритва</p></div><div class="price">1 500 ₽</div></article>
+    </div>
+  </div></section>
+
+  <section id="about"><div class="wrap about-grid">
+    <div class="about-photo" aria-label="Интерьер барбершопа"></div>
+    <div class="about-copy"><div class="kicker">БОЛЬШЕ, ЧЕМ СТРИЖКА</div><h2 class="section-title">МЕСТО ДЛЯ<br>СВОИХ</h2>
+      <p>«ЧЁРТ» — барбершоп для тех, кто ценит качество, характер и своё время. Наши мастера подберут стрижку под форму лица, привычки и настроение. Хороший кофе, правильная музыка и внимание к деталям — всё как надо.</p>
+      <div class="stats"><div class="stat"><strong>5+</strong><span>Лет опыта</span></div><div class="stat"><strong>3</strong><span>Опытных мастера</span></div><div class="stat"><strong>100%</strong><span>Твой стиль</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="location" id="contacts"><div class="wrap">
+    <div class="section-head"><div><div class="kicker">МЫ ЖДЁМ ТЕБЯ</div><h2 class="section-title">КАК НАС НАЙТИ</h2></div><p class="section-desc">Заходи на кофе и хорошую стрижку. Будем рады видеть!</p></div>
+    <div class="location-grid">
+      <div class="address"><h3>ЧЁРТ. BARBERSHOP</h3><p>📍 Адрес: <strong style="color:#f0eee6">укажи свой город и адрес</strong><br>🕒 Ежедневно: 10:00–22:00<br>☎ Телефон: +7 (900) 000-00-00</p>
+        <p><strong style="color:#f0eee6">Как добраться</strong><br>Укажи ближайшую станцию метро, остановку и ориентир — например, вход со стороны главной улицы.</p>
+        <a class="btn" href="https://www.openstreetmap.org/" target="_blank" rel="noopener">Открыть карту ↗</a>
+      </div>
+      <iframe class="map" title="Карта расположения барбершопа — настройте адрес" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=37.600%2C55.740%2C37.640%2C55.765&amp;layer=mapnik"></iframe>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap footer-inner"><a class="logo" href="#">ЧЁРТ<span>.</span></a><span>© 2026 ЧЁРТ BARBERSHOP. ВСЕ ПРАВА ЗАЩИЩЕНЫ.</span><span>СДЕЛАНО С ХАРАКТЕРОМ.</span></div></footer>
+<script>
+  // Скрипт формы записи не требуется: запись через сайт отключена.
+</script>
+</body>
+</html>
